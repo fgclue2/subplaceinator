@@ -61,8 +61,9 @@ Unicode True
 !define MUI_ABORTWARNING
 ; !define MUI_WELCOMEFINISHPAGE_BITMAP "assets\banner.bmp"
 ; !define MUI_UNWELCOMEFINISHPAGE_BITMAP "assets\uninstbanner.bmp"
-!define MUI_ICON "..\logo\app.ico"
-!define MUI_UNICON "..\logo\uninst.ico"
+!define MUI_ICON "..\icon.ico"
+!define MUI_UNICON "..\icon.ico"
+; im getting more lazy every second im writing this
 
 ; Installer pages
 !insertmacro MUI_PAGE_WELCOME
