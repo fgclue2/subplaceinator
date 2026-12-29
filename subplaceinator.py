@@ -1,6 +1,5 @@
 import os
 import sys
-import readline # fixes input() 1024-char limit
 from subprocess import run
 from pathlib import Path
 from argparse import ArgumentParser
