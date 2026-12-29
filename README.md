@@ -44,19 +44,27 @@ To use the CLI tool, simply download the `subplaceinator.py` file in the release
 
 #### MacOS
 
-Subplaceinator uses `py2app` and sindresorhus' `create-dmg`
+Subplaceinator uses `py2app` and sindresorhus' `create-dmg` and also `requests`
 Make sure to install those before building (example uses [Homebrew](https://brew.sh)):
 
 ```sh
-pip3 install -U py2app
+pip3 install -U py2app requests
 brew install create
 ```
 
-Then give the build script executable permission: `chmod +x build.sh` and run it `./build.sh`
+Then give the build script executable permission: `chmod +x build_mac.sh` and run it `./build_mac.sh`
 
 #### Windows
 
-TODO: Finish this section
+Subplaceinator uses `py2app` and sindresorhus' `create-dmg` and also `requests`
+Make sure to install those before building (example uses [Homebrew](https://brew.sh)):
+
+```sh
+pip3 install -U py2app requests
+brew install create
+```
+
+Then give the build script executable permission: `chmod +x build_mac.sh` and run it `./build_mac.sh`
 
 ### Web Extension
 
