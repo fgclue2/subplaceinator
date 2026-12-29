@@ -1,0 +1,7 @@
+web-ext-artifacts
+web-ext-artifacts/**
+dist
+dist/**
+build
+build/**
+.DS_Store
