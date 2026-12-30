@@ -6,11 +6,11 @@ A tool that allows you to join ROBLOX subplaces via the terminal (or the extensi
 
 ### Extension
 
-![Video demonstration of the Subplaceinator extension for Firefox and Chrome](demos/extdemo.mp4)
+https://github.com/user-attachments/assets/3f6c93a1-78f2-4170-80c2-3900333abd2d
 
 ### CLI
 
-![Video demonstration of the Subplaceinator CLI](demos/clidemo.mp4)
+https://github.com/user-attachments/assets/b369b2fa-c06b-41aa-b2d8-ef0405b5d4cb
 
 ## Installation
 
