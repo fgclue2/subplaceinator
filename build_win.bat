@@ -1,1 +1,1 @@
-py -m nuitka --onefile --standalone --windows-console-mode=disable --output-dir=dist --output-filename=Subplaceinator.exe --enable-plugin=tk-inter --windows-icon-from-ico=icon.ico --include-data-files=icon.ico=icon.ico subplaceinator.py
+py -m nuitka --onefile --standalone --follow-imports --windows-console-mode=disable --output-dir=dist --output-filename=Subplaceinator.exe --enable-plugin=tk-inter --windows-icon-from-ico=icon.ico --include-data-files=icon.ico=icon.ico subplaceinator.py
