@@ -48,7 +48,7 @@ def editToken():
     elif sys.platform == "win32":
         # i hate windows
         run(f'start /wait "" "{(CONFIG_PATH / "token")}"', shell=True)
-    os.execv(sys.argv[0], sys.argv)
+    
     exit(0)
 
 if args.edit_token == True:

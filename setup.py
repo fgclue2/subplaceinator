@@ -9,10 +9,9 @@ from setuptools import setup
 
 APP = ['subplaceinator.py']
 OPTIONS = {
-    'argv_emulation': True,
-    'iconfile': 'Subplaceinator.icns',
+    'iconfile': './Subplaceinator.icns',
     'includes': ["_math_integer", "readline"],
-    'resources': ['app/LiquidGlassIcons/iconbuild/Assets.car'],
+    'resources': ['./app/LiquidGlassIcons/iconbuild/Assets.car'],
     'plist': {
         'CFBundleIconName': 'Subplaceinator',
         'CFBundleVersion': '0.1.1',
