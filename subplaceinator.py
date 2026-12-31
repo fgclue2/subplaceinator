@@ -32,7 +32,7 @@ if args.url and args.url.startswith("subplaceinator://"):
         placeId = int(urlparse(args.url).netloc)
     except:
         error("Invalid Place ID from launcher URL")
-        exit(1)
+        sys.exit(1)
 
 
 print("This is the Subplaceinator, version " + __version__)
@@ -43,7 +43,7 @@ elif sys.platform == "win32":
     CONFIG_PATH = Path(os.getenv('LOCALAPPDATA')) / "Subplaceinator"
 else:
     print("Your system does not support the Subplaceinator. Please use MacOS or Windows.")
-    exit(1)
+    sys.exit(1)
 
 def editToken():
     if sys.platform == "darwin":
@@ -52,7 +52,7 @@ def editToken():
         # i hate windows
         run(f'start /wait "" "{(CONFIG_PATH / "token")}"', shell=True)
     
-    exit(0)
+    sys.exit(0)
 
 if args.edit_token == True:
     _ = editToken()
@@ -81,7 +81,7 @@ Note: You will have to reopen the Subplaceinator to do the action you were tryin
     csrfToken = csrfRequest.headers.get('X-Csrf-Token', '')
     if csrfToken == "":
         error("Roblox didn't deliver a CSRF token. Is your ROBLOSECURITY valid? (editable by running subplaceinator with -e)")
-        exit(1)
+        sys.exit(1)
 
     ticketRequest = post("https://auth.roblox.com/v1/authentication-ticket", headers={
         "X-Csrf-Token": csrfToken.strip(),
@@ -92,7 +92,7 @@ Note: You will have to reopen the Subplaceinator to do the action you were tryin
     ticketTicket = ticketRequest.headers.get('Rbx-Authentication-Ticket', '')
     if ticketTicket == "":
         error("Roblox didn't deliver an authentication ticket. Is your ROBLOSECURITY valid? (editable by running subplaceinator with -e)")
-        exit(1)
+        sys.exit(1)
 
     final_url = f"roblox-player:1+launchmode:play+gameinfo:{ticketTicket}+placelauncherurl:https%3A%2F%2Fwww.roblox.com%2FGame%2FPlaceLauncher.ashx%3Frequest%3DRequestGame%26placeId%3D{placeId}+LaunchExp:InApp"
     print("Roblox is now loading... Get ready!")
@@ -107,4 +107,4 @@ except HTTPError as e:
 except Exception as e: 
     error("An unexpected error happened and the Subplaceinator needs to quit. We're sorry!")
     print(repr(e))
-    exit(1)
+    sys.exit(1)
