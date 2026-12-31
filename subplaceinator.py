@@ -61,6 +61,7 @@ try:
         with open(CONFIG_PATH / "token", "r") as file:
             token = {".ROBLOSECURITY": file.readlines()[0].strip()}
     else:
+        os.makedirs((CONFIG_PATH), exist_ok=True)
         with open((CONFIG_PATH / "token"), "w") as file:
             file.write("""
 You seem to not have a ROBLOSECURITY token (or yours got invalidated by roblox) saved in the Subplaceinator's settings.
@@ -69,7 +70,7 @@ This token can be found by going to https://roblox.com, then:
   - Chromium based browsers: Do the same thing as for Firefox but go to Application instead of Storage
 and paste it into the FIRST LINE OF THIS FILE!
 
-Note: You will have to reopen the Subplaceinator to use do the action you were trying to do after updating your token!
+Note: You will have to reopen the Subplaceinator to do the action you were trying to do before updating your token!
             """)
         editToken()
 
