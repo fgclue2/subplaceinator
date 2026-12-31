@@ -56,15 +56,14 @@ Then give the build script executable permission: `chmod +x build_mac.sh` and ru
 
 #### Windows
 
-Subplaceinator uses `py2app` and sindresorhus' `create-dmg` and also `requests`
-Make sure to install those before building (example uses [Homebrew](https://brew.sh)):
+Subplaceinator uses `pyinstaller` and `requests`
+Make sure to install those before building:
 
 ```sh
-pip3 install -U py2app requests
-brew install create
+pip3 install -U pyinstaller requests
 ```
 
-Then give the build script executable permission: `chmod +x build_mac.sh` and run it `./build_mac.sh`
+Then run the build script: `build_win.bat`
 
 ### Web Extension
 
