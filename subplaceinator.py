@@ -44,15 +44,15 @@ else:
 
 def editToken():
     if sys.platform == "darwin":
-        run(["open", (CONFIG_PATH / "token")])
+        run(["open", "-W", "-n", "-t", "-e", (CONFIG_PATH / "token")])
     elif sys.platform == "win32":
-        os.startfile((CONFIG_PATH / "token"), "edit")
-    os.wait()
+        # i hate windows
+        run(f'start /wait "" "{(CONFIG_PATH / "token")}"', shell=True)
     os.execv(sys.argv[0], sys.argv)
+    exit(0)
 
 if args.edit_token == True:
     _ = editToken()
-    exit(0)
 
 try:
     if args.token:
@@ -101,7 +101,6 @@ except HTTPError as e:
     if e.response.status_code == 401:
         error("Your ROBLOX token has been invalidated by Roblox (usually caused by using VPNs, etc). Subplaceinator will now open a text editor for you to paste your token in.")
         _ = editToken()
-        exit(0)
 except Exception as e: 
     error("An unexpected error happened and the Subplaceinator needs to quit. We're sorry!")
     print(repr(e))
