@@ -59,8 +59,8 @@ Unicode True
 
 ; Configure MUI2
 !define MUI_ABORTWARNING
-; !define MUI_WELCOMEFINISHPAGE_BITMAP "assets\banner.bmp"
-; !define MUI_UNWELCOMEFINISHPAGE_BITMAP "assets\uninstbanner.bmp"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "banner.bmp"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "banner.bmp"
 !define MUI_ICON "..\icon.ico"
 !define MUI_UNICON "..\icon.ico"
 ; im getting more lazy every second im writing this
