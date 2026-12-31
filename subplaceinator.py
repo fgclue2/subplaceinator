@@ -71,8 +71,7 @@ and paste it into the FIRST LINE OF THIS FILE!
 
 Note: You will have to reopen the Subplaceinator to use do the action you were trying to do after updating your token!
             """)
-        createdToken = editToken()
-        token = {".ROBLOSECURITY": createdToken}
+        editToken()
 
     csrfRequest = post("https://roblox.com", cookies=token)
     csrfToken = csrfRequest.headers.get('X-Csrf-Token', '')
