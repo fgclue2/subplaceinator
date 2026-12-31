@@ -1,11 +1,11 @@
 import os
 import sys
-from subprocess import run
+from subprocess import run, Popen
 from pathlib import Path
 from argparse import ArgumentParser
 from requests import post, HTTPError
 from urllib.parse import urlparse
-from tkinter import messagebox
+from tkinter import messagebox, Tk
 
 __version__ = "1.0"
 
@@ -16,12 +16,15 @@ parser.add_argument("-p", "--placeid", required=False, help="set the Place ID to
 parser.add_argument("-e", "--edit-token", required=False, help="edit roblosecurity token", action='store_true')
 parser.add_argument("url", nargs='?', default=None, help="used by the subplaceinator extension")
 
+root = Tk()
+root.withdraw()
 args = parser.parse_args()
 
 placeId = args.placeid
 
 def error(message):
     messagebox.showerror("Subplaceinator Error", message)
+    root.update()
 
 if args.url and args.url.startswith("subplaceinator://"):
     try:
