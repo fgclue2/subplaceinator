@@ -1,1 +1,1 @@
-pyinstaller --onefile --icon=icon.ico subplaceinator.py
+pyinstaller --onefile --icon=icon.ico --clean --hidden-import=requests subplaceinator.py
