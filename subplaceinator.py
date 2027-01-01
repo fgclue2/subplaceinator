@@ -45,12 +45,27 @@ else:
     print("Your system does not support the Subplaceinator. Please use MacOS or Windows.")
     sys.exit(1)
 
+def symlink(source, link_name):
+    if callable(getattr(os, "symlink", None)):
+        getattr(os, "symlink", None)(source, link_name)
+    elif sys.platform == "win32":
+        import ctypes
+
+        CreateSymbolicLinkW = ctypes.windll.kernel32.CreateSymbolicLinkW
+        CreateSymbolicLinkW.argtypes = (ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint32)
+        CreateSymbolicLinkW.restype = ctypes.c_ubyte
+
+        flags = 1 if os.path.isdir(source) else 0
+        if CreateSymbolicLinkW(link_name, source, flags) == 0:
+            raise ctypes.WinError()
+
 def editToken():
     if sys.platform == "darwin":
         run(["open", "-W", "-n", "-t", "-e", (CONFIG_PATH / "token")])
     elif sys.platform == "win32":
         # i hate windows
-        run(f'start /wait "" "{(CONFIG_PATH / "token")}"', shell=True)
+        symlink((CONFIG_PATH / "token"), (CONFIG_PATH / "token.txt"))
+        os.startfile((CONFIG_PATH / "token.txt"), "edit")
     
     sys.exit(0)
 
