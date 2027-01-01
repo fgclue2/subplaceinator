@@ -26,9 +26,12 @@ def error(message):
     messagebox.showerror("Subplaceinator Error", message)
     root.update()
 
+def info(message):
+    messagebox.showinfo("Subplaceinator Message", message)
+    root.update()
+
 if args.url and args.url.startswith("subplaceinator://"):
     try:
-        error(int(urlparse(args.url).netloc))
         placeId = int(urlparse(args.url).netloc)
     except:
         error("Invalid Place ID from launcher URL")
@@ -82,7 +85,7 @@ Note: You will have to reopen the Subplaceinator to do the action you were tryin
     csrfRequest = post("https://roblox.com", cookies=token)
     csrfToken = csrfRequest.headers.get('X-Csrf-Token', '')
     if csrfToken == "":
-        error("Roblox didn't deliver a CSRF token. Is your ROBLOSECURITY valid? (editable by running subplaceinator with -e)")
+        error("Roblox didn't deliver a CSRF token.")
         sys.exit(1)
 
     ticketRequest = post("https://auth.roblox.com/v1/authentication-ticket", headers={
@@ -93,7 +96,7 @@ Note: You will have to reopen the Subplaceinator to do the action you were tryin
     ticketRequest.raise_for_status()
     ticketTicket = ticketRequest.headers.get('Rbx-Authentication-Ticket', '')
     if ticketTicket == "":
-        error("Roblox didn't deliver an authentication ticket. Is your ROBLOSECURITY valid? (editable by running subplaceinator with -e)")
+        error("Roblox didn't deliver an authentication ticket.")
         sys.exit(1)
 
     final_url = f"roblox-player:1+launchmode:play+gameinfo:{ticketTicket}+placelauncherurl:https%3A%2F%2Fwww.roblox.com%2FGame%2FPlaceLauncher.ashx%3Frequest%3DRequestGame%26placeId%3D{placeId}+LaunchExp:InApp"
@@ -104,7 +107,7 @@ Note: You will have to reopen the Subplaceinator to do the action you were tryin
         run(["open", final_url])
 except HTTPError as e:
     if e.response.status_code == 401:
-        error("Your ROBLOX token has been invalidated by Roblox (usually caused by using VPNs, etc). Subplaceinator will now open a text editor for you to paste your token in.")
+        info("Your ROBLOX token has been invalidated by Roblox (usually caused by using VPNs, etc). Subplaceinator will now open a text editor for you to paste your token in.")
         _ = editToken()
 except Exception as e: 
     error("An unexpected error happened and the Subplaceinator needs to quit. We're sorry!")
