@@ -50,7 +50,7 @@ def editToken():
         run(["open", "-W", "-n", "-t", "-e", (CONFIG_PATH / "token")])
     elif sys.platform == "win32":
         # i hate windows
-        os.startfile((CONFIG_PATH / "token"), "edit")
+        run(f'start /wait "" "{(CONFIG_PATH / "token")}"', shell=True)
     
     sys.exit(0)
 
