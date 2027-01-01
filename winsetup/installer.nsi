@@ -50,7 +50,7 @@
 
 ; Setup configuration
 Name "Subplaceinator"
-OutFile "dist/SubplaceinatorSetup.exe"
+OutFile "..\dist\SubplaceinatorSetup.exe"
 Unicode True
 
 ;---------------------;
@@ -124,7 +124,7 @@ VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "(c) 2026 fgclue"
 Section "Subplaceinator (required)" SecMain
   SetOutPath "$INSTDIR"
   
-  File "dist/Subplaceinator.exe"
+  File "..\dist\Subplaceinator.exe"
   File "..\icon.ico"
 
   WriteUninstaller "$INSTDIR\SubplaceinatorUninstaller.exe"
