@@ -14,7 +14,7 @@ OPTIONS = {
     'resources': ['./app/LiquidGlassIcons/iconbuild/Assets.car'],
     'plist': {
         'CFBundleIconName': 'Subplaceinator',
-        'CFBundleVersion': '0.1.1',
+        'CFBundleVersion': '1.0.0',
         'NSHumanReadableCopyright': 'Copyright © 2026 fgclue',
         'CFBundleIdentifier': 'org.fgclue.subplaceinator',
         'CFBundleURLTypes': [{
