@@ -155,8 +155,3 @@ Section "Uninstall"
 
   !insertmacro MULTIUSER_RegistryRemoveInstallInfo
 SectionEnd
-
-!delfile "${VERSIONFILE}"
-!delfile "${UNINSTALL_NSH}"
-!undef UNINSTALL_NSH
-!undef VERSIONFILE
