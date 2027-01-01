@@ -45,30 +45,14 @@ else:
     print("Your system does not support the Subplaceinator. Please use MacOS or Windows.")
     sys.exit(1)
 
-def symlink(source, link_name):
-    if callable(getattr(os, "symlink", None)):
-        getattr(os, "symlink", None)(source, link_name)
-    elif sys.platform == "win32":
-        import ctypes
-
-        CreateSymbolicLinkW = ctypes.windll.kernel32.CreateSymbolicLinkW
-        CreateSymbolicLinkW.argtypes = (ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint32)
-        CreateSymbolicLinkW.restype = ctypes.c_ubyte
-
-        flags = 1 if os.path.isdir(source) else 0
-        if CreateSymbolicLinkW(link_name, source, flags) == 0:
-            raise ctypes.WinError()
+TOKEN_FILE = (CONFIG_PATH / ("token.txt" if sys.platform == "win32" else "token"))
 
 def editToken():
     if sys.platform == "darwin":
-        run(["open", "-W", "-n", "-t", "-e", (CONFIG_PATH / "token")])
+        run(["open", "-W", "-n", "-t", "-e", TOKEN_FILE])
     elif sys.platform == "win32":
         # i hate windows
-        try:
-            symlink((CONFIG_PATH / "token"), (CONFIG_PATH / "token.txt"))
-        except FileExistsError:
-            pass
-        os.startfile((CONFIG_PATH / "token.txt"), "edit")
+        os.startfile(TOKEN_FILE, "edit")
     
     sys.exit(0)
 
@@ -78,12 +62,12 @@ if args.edit_token == True:
 try:
     if args.token:
         token = {".ROBLOSECURITY": args.token}
-    if (CONFIG_PATH / "token").is_file():
-        with open(CONFIG_PATH / "token", "r") as file:
+    if TOKEN_FILE.is_file():
+        with open(TOKEN_FILE, "r") as file:
             token = {".ROBLOSECURITY": file.readlines()[0].strip()}
     else:
-        os.makedirs((CONFIG_PATH), exist_ok=True)
-        with open((CONFIG_PATH / "token"), "w") as file:
+        os.makedirs(CONFIG_PATH, exist_ok=True)
+        with open(TOKEN_FILE, "w") as file:
             file.write("""
 You seem to not have a ROBLOSECURITY token (or yours got invalidated by roblox) saved in the Subplaceinator's settings.
 This token can be found by going to https://roblox.com, then:
