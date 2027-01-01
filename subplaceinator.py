@@ -64,7 +64,10 @@ def editToken():
         run(["open", "-W", "-n", "-t", "-e", (CONFIG_PATH / "token")])
     elif sys.platform == "win32":
         # i hate windows
-        symlink((CONFIG_PATH / "token"), (CONFIG_PATH / "token.txt"))
+        try:
+            symlink((CONFIG_PATH / "token"), (CONFIG_PATH / "token.txt"))
+        except FileExistsError:
+            pass
         os.startfile((CONFIG_PATH / "token.txt"), "edit")
     
     sys.exit(0)
