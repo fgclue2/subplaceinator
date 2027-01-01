@@ -23,7 +23,7 @@
 ;         Main        ;
 ;---------------------;
 
-!define /file APP_VERSION "1.0.0"
+!define APP_VERSION "1.0.0"
 
 ; Add/Remove programs details
 !define APP_NAME "Subplaceinator"
@@ -50,7 +50,7 @@
 
 ; Setup configuration
 Name "Subplaceinator"
-OutFile "SubplaceinatorSetup.exe"
+OutFile "dist/SubplaceinatorSetup.exe"
 Unicode True
 
 ;---------------------;
