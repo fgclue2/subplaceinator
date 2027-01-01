@@ -23,7 +23,7 @@
 ;         Main        ;
 ;---------------------;
 
-!define APP_VERSION "1.0.0"
+!define APP_VERSION "1.0.0.0"
 
 ; Add/Remove programs details
 !define APP_NAME "Subplaceinator"
