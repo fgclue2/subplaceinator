@@ -1,1 +1,1 @@
-pyinstaller --onefile --icon=icon.ico --clean --hidden-import=requests --version-file=piversion.txt --noconsole subplaceinator.py
+pyinstaller --onefile --icon=icon.ico --clean --hidden-import=requests --version-file=piversion.txt --noconsole --name Subplaceinator subplaceinator.py
