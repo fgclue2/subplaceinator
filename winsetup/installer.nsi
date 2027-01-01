@@ -131,7 +131,7 @@ Section "Subplaceinator (required)" SecMain
   !insertmacro MULTIUSER_RegistryAddInstallInfo
 
   CreateDirectory "$SMPROGRAMS\Subplaceinator"
-  CreateShortcut "$SMPROGRAMS\Subplaceinator\Subplaceinator.lnk" "$INSTDIR\subplaceinator.exe"
+  CreateShortcut "$SMPROGRAMS\Subplaceinator\Subplaceinator.lnk" "$INSTDIR\Subplaceinator.exe"
 SectionEnd
 
 ;---------------------;
