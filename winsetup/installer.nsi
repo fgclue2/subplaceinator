@@ -30,7 +30,7 @@
 !define UNINSTALL_FILENAME "Subplaceinator.exe"
 !define PRODUCT_NAME "Subplaceinator"
 !define VERSION "${APP_VERSION}"
-!define PROGEXE "app.ico"
+!define PROGEXE "icon.ico"
 !define COMPANY_NAME "fgclue"
 !define URL_INFO_ABOUT "https://github.com/fgclue2/subplaceinator"
 !define URL_UPDATE_INFO "https://github.com/fgclue2/subplaceinator/releases"
@@ -125,10 +125,15 @@ Section "Subplaceinator (required)" SecMain
   SetOutPath "$INSTDIR"
   
   File "dist/Subplaceinator.exe"
-  File "..\logo\app.ico"
+  File "..\icon.ico"
 
   WriteUninstaller "$INSTDIR\SubplaceinatorUninstaller.exe"
   !insertmacro MULTIUSER_RegistryAddInstallInfo
+
+  WriteRegStr HKCR "subplaceinator" "" "URL: Subplaceinator"
+  WriteRegStr HKCR "subplaceinator" "URL Protocol" ""
+  WriteRegStr HKCR "subplaceinator\DefaultIcon" "" "$INSTDIR\icon.ico"
+  WriteRegStr HKCR "subplaceinator\shell\open\command" "" '$INSTDIR\Subplaceinator.exe "%1"'
 
   CreateDirectory "$SMPROGRAMS\Subplaceinator"
   CreateShortcut "$SMPROGRAMS\Subplaceinator\Subplaceinator.lnk" "$INSTDIR\Subplaceinator.exe"
@@ -139,13 +144,14 @@ SectionEnd
 ;---------------------;
 
 Section "Uninstall"
-  Delete "$INSTDIR\app.ico"
+  Delete "$INSTDIR\icon.ico"
   Delete "$INSTDIR\Subplaceinator.exe"
   Delete "$INSTDIR\SubplaceinatorUninstaller.exe"
   RMDir "$INSTDIR"
 
   Delete "$SMPROGRAMS\Subplaceinator\*.lnk"
   RMDir "$SMPROGRAMS\Subplaceinator"
+  DeleteRegKey HKCR "subplaceinator"
 
   !insertmacro MULTIUSER_RegistryRemoveInstallInfo
 SectionEnd
