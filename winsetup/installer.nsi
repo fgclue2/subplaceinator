@@ -19,7 +19,7 @@
 
 ; Add/Remove programs details
 !define APP_NAME "Subplaceinator"
-!define UNINSTALL_FILENAME "Subplaceinator.exe"
+!define UNINSTALL_FILENAME "SubplaceinatorUninstaller.exe"
 !define PRODUCT_NAME "Subplaceinator"
 !define VERSION "${APP_VERSION}"
 !define PROGEXE "icon.ico"
