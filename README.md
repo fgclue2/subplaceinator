@@ -18,7 +18,7 @@ https://github.com/user-attachments/assets/b369b2fa-c06b-41aa-b2d8-ef0405b5d4cb
 
 ### Extension Installation
 
-- Firefox: Install from Mozilla Addons (not avaible yet)
+- Firefox: Install from Mozilla Addons: [https://addons.mozilla.org/en-US/firefox/addon/subplaceinator/](https://addons.mozilla.org/en-US/firefox/addon/subplaceinator/)
 - Chrome: See Build - Web Extension - Chrome - Installing locally
 
 ### Extension: MacOS
