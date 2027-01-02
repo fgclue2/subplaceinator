@@ -31,6 +31,7 @@
 Name "Subplaceinator"
 OutFile "..\dist\SubplaceinatorSetup.exe"
 Unicode True
+InstallDir "$PROGRAMFILES\Subplaceinator"
 
 ;---------------------;
 ;          UI         ;
@@ -49,7 +50,6 @@ Unicode True
 !insertmacro MUI_PAGE_LICENSE "../LICENSE"
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_RUN
 !insertmacro MUI_PAGE_FINISH
 
 ; Uninstaller pages  
