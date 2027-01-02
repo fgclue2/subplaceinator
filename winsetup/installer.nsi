@@ -1,9 +1,7 @@
 ; Subplaceinator Installer
 ; Thanks: Joost Verburg
-;          (created the MUI example script
-;           and the original MultiUser.nsh)
+;          (created the MUI example script)
 ;         idleberg (NSIS for VSCode)
-;         Rick Drizin (NsisMultiUser, https://github.com/Drizin/NsisMultiUser)
 
 ;---------------------;
 ;       Imports       ;
@@ -12,12 +10,6 @@
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
 !include "x64.nsh"
-
-; Multiuser
-!addplugindir /x86-ansi ".\NsisMultiUser\Plugins\x86-ansi\"
-!addplugindir /x86-unicode ".\NsisMultiUser\Plugins\x86-unicode\"
-!addincludedir ".\NsisMultiUser\Include\"
-!include "NsisMultiUser.nsh"
 
 ;---------------------;
 ;         Main        ;
@@ -34,19 +26,6 @@
 !define COMPANY_NAME "fgclue"
 !define URL_INFO_ABOUT "https://github.com/fgclue2/subplaceinator"
 !define URL_UPDATE_INFO "https://github.com/fgclue2/subplaceinator/releases"
-
-; Configure multiuser
-!define MULTIUSER_INSTALLMODE_ALLOW_ELEVATION
-!define MULTIUSER_MUI
-!define MULTIUSER_INSTALLMODE_COMMANDLINE
-!define MULTIUSER_INSTALLMODE_DEFAULT_CURRENTUSER 1
-!define MULTIUSER_INSTALLMODEPAGE_SHOWUSERNAME
-!define MULTIUSER_INSTALLMODE_64_BIT 1
-!define MULTIUSER_INSTALLMODE_INSTDIR "${APP_NAME}"
-!define MULTIUSER_INSTALLMODE_INSTALL_REGISTRY_KEY "${APP_NAME}"
-!define MULTIUSER_INSTALLMODE_UNINSTALL_REGISTRY_KEY "${APP_NAME}"
-!define MULTIUSER_INSTALLMODE_DEFAULT_REGISTRY_VALUENAME "UninstallString"
-!define MULTIUSER_INSTALLMODE_INSTDIR_REGISTRY_VALUENAME "InstallLocation"
 
 ; Setup configuration
 Name "Subplaceinator"
@@ -67,7 +46,6 @@ Unicode True
 
 ; Installer pages
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MULTIUSER_PAGE_INSTALLMODE
 !insertmacro MUI_PAGE_LICENSE "../LICENSE"
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -76,7 +54,6 @@ Unicode True
 
 ; Uninstaller pages  
 !insertmacro MUI_UNPAGE_WELCOME
-!insertmacro MULTIUSER_UNPAGE_INSTALLMODE
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_UNPAGE_FINISH
@@ -92,19 +69,14 @@ Function .onInit
     SetErrorLevel 1
     Abort
   ${EndIf}
-  !insertmacro MULTIUSER_INIT
 FunctionEnd
 
-Function un.onInit
-  !insertmacro MULTIUSER_UNINIT
-FunctionEnd
 
 ;---------------------;
 ;      Languages      ;
 ;---------------------;
 
 !insertmacro MUI_LANGUAGE "English"
-!include "NsisMultiUserLang.nsh"
 
 ; SubplaceinatorSetup.exe program properties
 VIProductVersion "${APP_VERSION}"
@@ -119,7 +91,8 @@ VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "(c) 2026 fgclue"
 ;      Installer      ;
 ;---------------------;
 
-!define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Subplaceinator"
+!define UNINSTALL_REG_KEY_PATH "Software\Microsoft\Windows\CurrentVersion\Uninstall\Subplaceinator"
+!define INSTALL_REG_KEY_PATH "Software\Subplaceinator" ; full path to registry key where InstallLocation is stored
 
 Section "Subplaceinator (required)" SecMain
   SetOutPath "$INSTDIR"
@@ -128,12 +101,30 @@ Section "Subplaceinator (required)" SecMain
   File "..\icon.ico"
 
   WriteUninstaller "$INSTDIR\SubplaceinatorUninstaller.exe"
-  !insertmacro MULTIUSER_RegistryAddInstallInfo
+  WriteRegStr HKLM "${INSTALL_REG_KEY_PATH}" "InstallLocation" "$INSTDIR" ; "InstallLocation"
+  WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "DisplayName" "Subplaceinator ${APP_VERSION}"
+	WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "UninstallString" '"$INSTDIR\${UNINSTALL_FILENAME}" /allusers'
+	WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "QuietUninstallString" '"$INSTDIR\${UNINSTALL_FILENAME}" /allusers /S'
 
   WriteRegStr HKCR "subplaceinator" "" "URL: Subplaceinator"
   WriteRegStr HKCR "subplaceinator" "URL Protocol" ""
   WriteRegStr HKCR "subplaceinator\DefaultIcon" "" "$INSTDIR\icon.ico"
   WriteRegStr HKCR "subplaceinator\shell\open\command" "" '$INSTDIR\Subplaceinator.exe "%1"'
+  WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "DisplayVersion" "${VERSION}"
+	WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "DisplayIcon" "$INSTDIR\${PROGEXE},0"
+
+	WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "Publisher" "${COMPANY_NAME}"
+	WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "URLInfoAbout" "${URL_INFO_ABOUT}"
+	WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "URLUpdateInfo" "${URL_UPDATE_INFO}"
+
+	WriteRegDWORD HKLM "${UNINSTALL_REG_KEY_PATH}" "NoModify" 1
+	WriteRegDWORD HKLM "${UNINSTALL_REG_KEY_PATH}" "NoRepair" 1
+
+	; Write InstallDate string value in 'YYYYMMDD' format.
+	; Without it, Windows gets the date from the registry key metadata, which might be inaccurate.
+	System::Call /NOUNLOAD "*(&i2,&i2,&i2,&i2,&i2,&i2,&i2,&i2) i .r4"
+	System::Call /NOUNLOAD "kernel32::GetLocalTime(i)i(r4)"
+	System::Call /NOUNLOAD "*$4(&i2,&i2,&i2,&i2,&i2,&i2,&i2,&i2)i(.r1,.r2,,.r3,,,,)"
 
   CreateDirectory "$SMPROGRAMS\Subplaceinator"
   CreateShortcut "$SMPROGRAMS\Subplaceinator\Subplaceinator.lnk" "$INSTDIR\Subplaceinator.exe"
@@ -152,6 +143,7 @@ Section "Uninstall"
   Delete "$SMPROGRAMS\Subplaceinator\*.lnk"
   RMDir "$SMPROGRAMS\Subplaceinator"
   DeleteRegKey HKCR "subplaceinator"
-
-  !insertmacro MULTIUSER_RegistryRemoveInstallInfo
+  
+  DeleteRegKey HKLM "${INSTALL_REG_KEY_PATH}"
+  DeleteRegKey HKLM "${UNINSTALL_REG_KEY_PATH}"
 SectionEnd
