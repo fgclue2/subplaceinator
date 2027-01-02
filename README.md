@@ -65,6 +65,10 @@ pip3 install -U pyinstaller requests
 
 Then run the build script: `build_win.bat`
 
+##### Installer
+
+NSIS (the best installer system) is used for the installer. Make sure you have it installed, build the executable first, then run `makensis .\installer.nsi` inside of the `winsetup` folder.
+
 ### Web Extension
 
 #### Firefox
