@@ -30,11 +30,10 @@ https://github.com/user-attachments/assets/b369b2fa-c06b-41aa-b2d8-ef0405b5d4cb
 
 ### Extension: Windows
 
-Not available yet
-<!-- 1. Install the extension (See above)
-2. Download Subplaceinator Setup.exe from the releases
+1. Install the extension (See above)
+2. Download SubplaceinatorSetup.exe from the releases
 3. Run it and follow the steps
-4. Done! -->
+4. Done!
 
 ## CLI tool
 
