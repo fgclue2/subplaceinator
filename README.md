@@ -1,3 +1,5 @@
+<img src="./app/Subplaceinator.iconset/icon_128.png" width="100" align="right"/>
+
 # The Subplaceinator
 
 A tool that allows you to join ROBLOX subplaces via the terminal (or the extension)
