@@ -99,3 +99,5 @@ Open `chrome://extensions`, toggle Developer Mode on, and then:
     - If you already have a private key which you want to use to pack the extension, set Private key file (optional) to that private key file!
 4. Click Pack Extension
 5. Done!
+
+License: `MIT`
