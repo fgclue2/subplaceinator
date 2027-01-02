@@ -110,6 +110,7 @@ Section "Subplaceinator (required)" SecMain
   WriteRegStr HKCR "subplaceinator" "URL Protocol" ""
   WriteRegStr HKCR "subplaceinator\DefaultIcon" "" "$INSTDIR\icon.ico"
   WriteRegStr HKCR "subplaceinator\shell\open\command" "" '$INSTDIR\Subplaceinator.exe "%1"'
+  
   WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "DisplayVersion" "${VERSION}"
 	WriteRegStr HKLM "${UNINSTALL_REG_KEY_PATH}" "DisplayIcon" "$INSTDIR\${PROGEXE},0"
 
